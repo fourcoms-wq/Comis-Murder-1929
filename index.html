@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Murder on Leland Avenue</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Oswald:wght@400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1208;
+    --paper: #f2ead8;
+    --aged: #e0d4b8;
+    --rule: #8b7355;
+    --red: #8b1a1a;
+    --caption: #5c4a2a;
+    --mid: #3d2f1a;
+  }
+
+  html { background: #2a1f0e; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.75;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0;
+    border-left: 1px solid var(--rule);
+    border-right: 1px solid var(--rule);
+    min-height: 100vh;
+  }
+
+  /* MASTHEAD */
+  .masthead {
+    background: var(--ink);
+    color: var(--paper);
+    text-align: center;
+    padding: 14px 40px 10px;
+    border-bottom: 4px double var(--rule);
+  }
+  .masthead .dateline {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--aged);
+    margin-bottom: 8px;
+  }
+  .masthead .pub-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--aged);
+    letter-spacing: 0.05em;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 60px 50px 50px;
+    border-bottom: 6px double var(--rule);
+    position: relative;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 20px; left: 20px; right: 20px; bottom: 20px;
+    border: 1px solid rgba(255,255,255,0.08);
+    pointer-events: none;
+  }
+  .hero .eyebrow {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rule);
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 62px);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 22px;
+    color: var(--paper);
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: #c9a96e;
+  }
+  .hero .subtitle {
+    font-family: 'EB Garamond', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: #c9a96e;
+    line-height: 1.5;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding-top: 18px;
+    margin-top: 6px;
+  }
+  .hero .datelines {
+    margin-top: 24px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(200,185,155,0.6);
+  }
+
+  /* BODY */
+  .story-body {
+    padding: 50px 50px 80px;
+  }
+
+  /* CHAPTER */
+  .chapter {
+    margin-bottom: 56px;
+    padding-bottom: 56px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .chapter:last-child {
+    border-bottom: none;
+  }
+  .chapter-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .chapter-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--red);
+    opacity: 0.3;
+  }
+  .chapter h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 3.5vw, 30px);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 24px;
+    color: var(--mid);
+  }
+  .chapter p {
+    margin-bottom: 18px;
+    font-size: 18px;
+  }
+  .chapter p:first-of-type::first-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 68px;
+    font-weight: 900;
+    line-height: 0.8;
+    float: left;
+    margin-right: 6px;
+    margin-top: 8px;
+    color: var(--red);
+  }
+
+  /* PULL QUOTE */
+  .pull-quote {
+    border-left: 4px solid var(--red);
+    padding: 18px 24px;
+    margin: 36px 0;
+    background: var(--aged);
+  }
+  .pull-quote p {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--mid);
+    margin: 0;
+  }
+  .pull-quote p::first-letter { all: unset; }
+
+  /* IMAGES */
+  .img-block {
+    margin: 36px -10px;
+  }
+  .img-block img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    filter: sepia(40%) contrast(0.9) brightness(0.95);
+  }
+  .img-block .caption {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--caption);
+    padding: 8px 10px;
+    background: var(--aged);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .img-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin: 36px -10px;
+  }
+  .img-pair .img-item img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+    filter: sepia(40%) contrast(0.9) brightness(0.95);
+  }
+  .img-pair .img-item .caption {
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--caption);
+    padding: 6px 10px;
+    background: var(--aged);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  /* FACT BOX */
+  .fact-box {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 28px 30px;
+    margin: 36px 0;
+  }
+  .fact-box h4 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #c9a96e;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+  }
+  .fact-box ul {
+    list-style: none;
+    padding: 0;
+  }
+  .fact-box ul li {
+    font-size: 15px;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    display: flex;
+    gap: 12px;
+    line-height: 1.4;
+  }
+  .fact-box ul li::before {
+    content: '—';
+    color: #c9a96e;
+    flex-shrink: 0;
+  }
+
+  /* RULE DIVIDER */
+  .rule-divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 48px 0 40px;
+  }
+  .rule-divider::before,
+  .rule-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+  .rule-divider span {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--rule);
+  }
+
+  /* EPILOGUE */
+  .epilogue {
+    background: var(--aged);
+    border-top: 4px double var(--rule);
+    border-bottom: 4px double var(--rule);
+    padding: 40px 50px;
+    margin: 0 -50px;
+  }
+  .epilogue h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--mid);
+  }
+  .epilogue p {
+    font-size: 17px;
+    margin-bottom: 14px;
+    color: var(--mid);
+  }
+  .epilogue p::first-letter { all: unset; }
+
+  /* FOOTER */
+  .story-footer {
+    background: var(--ink);
+    color: var(--aged);
+    text-align: center;
+    padding: 30px 40px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 600px) {
+    .story-body { padding: 30px 24px 60px; }
+    .hero { padding: 40px 28px 36px; }
+    .img-pair { grid-template-columns: 1fr; }
+    .epilogue { margin: 0 -24px; padding: 30px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="dateline">Rome, New York &nbsp;·&nbsp; 1929 – 1943</div>
+  <div class="pub-name">Reconstructed from the Rome Daily Sentinel &amp; Utica Observer-Dispatch</div>
+</div>
+
+<div class="hero">
+  <div class="eyebrow">A True Crime History</div>
+  <h1>The Murder on<br><em>Leland Avenue</em></h1>
+  <div class="subtitle">The unsolved death of James Comis and the fourteen-year pursuit of the man accused of killing him</div>
+  <div class="datelines">Detroit &nbsp;·&nbsp; August 30, 1929 &nbsp;&nbsp;|&nbsp;&nbsp; Rome, New York &nbsp;·&nbsp; March 10, 1943</div>
+</div>
+
+<div class="story-body">
+
+  <!-- CHAPTER 1 -->
+  <div class="chapter">
+    <div class="chapter-label">Part One</div>
+    <h2>A Young Man from Rome</h2>
+
+    <p>James Comis was born in Italy on May 8, 1908. He came to Rome, New York as a young man and found work at the Rome Brass and Copper Company, settling into the tight-knit Italian immigrant community that had taken root in the city's east side. He was 21 years old, employed, and by the spring of 1929, newly in love.</p>
+
+    <div class="img-block">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Italian_family_at_Ellis_Island_by_Augustus_Francis_Sherman_crop.jpg/1280px-Italian_family_at_Ellis_Island_by_Augustus_Francis_Sherman_crop.jpg" alt="Italian immigrants, early 20th century">
+      <div class="caption">Italian immigrants arriving in America — the world Comis came from, circa 1905–1915</div>
+    </div>
+
+    <p>On May 29, 1929, Comis married Louise Totti at the Church of St. John the Baptist in Rome. She was the daughter of Anthony Totti of 615 Lawrence Street, and she was only 15 years old. The marriage was not welcomed by everyone in the family. Louise's brother, Cherubino Toti — the name appears in various spellings across the documents, sometimes Chirubino, sometimes with one t — made his feelings plain. He did not like Comis. He did not approve of the match.</p>
+
+    <div class="fact-box">
+      <h4>Key Figures</h4>
+      <ul>
+        <li>James Comis, 21 — the victim; Italian immigrant, mill worker, newly married</li>
+        <li>Louise Totti Comis, 15 — his wife, daughter of Anthony Totti</li>
+        <li>Cherubino Toti, 35 — Louise's brother; would oppose the marriage from the start</li>
+        <li>Anthony Zagari, ~33 — former Utican; friend of the family, later accused of the murder</li>
+        <li>Philip Corri — Utican friend who drove the car to the train station</li>
+      </ul>
+    </div>
+
+    <div class="img-pair">
+      <div class="img-item">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Genesee_and_Bleecker_Streets_Utica_New_York.jpg/1280px-Genesee_and_Bleecker_Streets_Utica_New_York.jpg" alt="Utica New York circa 1910">
+        <div class="caption">Genesee &amp; Bleecker Streets, Utica, N.Y. — the world Comis and his neighbours knew</div>
+      </div>
+      <div class="img-item">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/RomeBrassAndCopper_1922_ad.jpg/800px-RomeBrassAndCopper_1922_ad.jpg" alt="Rome Brass and Copper Company advertisement 1922" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Lower_Genesee_Street_Utica_New_York_1905.jpg/1280px-Lower_Genesee_Street_Utica_New_York_1905.jpg'">
+        <div class="caption">Lower Genesee Street, Utica — Italian immigrant community, circa 1905</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAPTER 2 -->
+  <div class="chapter">
+    <div class="chapter-label">Part Two</div>
+    <h2>The Move to Detroit</h2>
+
+    <p>About six weeks after the wedding, in July 1929, the young couple left Rome for Detroit. They were not alone. Accompanying them were Louise's parents, Mr. and Mrs. Anthony Totti, and her brother Cherubino. The six of them settled together at 3400 Leland Avenue in Detroit, and Comis found work with the city's municipal street department. He had been in Rome three years. He had been married two months. He was 21 years old and building a life.</p>
+
+    <p>Then, in the third week of August, Anthony Zagari arrived.</p>
+
+    <div class="pull-quote">
+      <p>"Three days before the shooting in Detroit, friends in Jay Street recalled him saying he was leaving town on business for a few days."</p>
+    </div>
+
+    <p>Zagari was a former Utican and an acquaintance of the family. Detroit police would later describe him as a friend of Comis. Rome police had a different impression of him entirely: their records showed he had been arrested in 1922 for carrying a concealed weapon and had served ten days in the Oneida County Jail. What Zagari's exact relationship to Louise Totti was, the newspapers never fully explain. What is clear is that he arrived in Detroit claiming her mother was ill and that Louise needed to return to Rome immediately.</p>
+  </div>
+
+  <!-- CHAPTER 3 -->
+  <div class="chapter">
+    <div class="chapter-label">Part Three</div>
+    <h2>The Kidnapping</h2>
+
+    <p>While Cherubino was away from the house on the evening of August 27, 1929, Zagari produced two guns and forced Louise into a taxicab at gunpoint, heading for the Michigan Central Railroad station with the intention of putting her on a train to Utica.</p>
+
+    <div class="img-block">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Michigan_Central_Station_from_Roosevelt_Park%2C_Detroit%2C_Michigan.jpg/1280px-Michigan_Central_Station_from_Roosevelt_Park%2C_Detroit%2C_Michigan.jpg" alt="Michigan Central Station Detroit 1920s">
+      <div class="caption">Michigan Central Station, Detroit — the scene of the confrontation between Zagari, Toti, and Louise, August 27, 1929</div>
+    </div>
+
+    <p>When Cherubino returned and found his sister gone, he and a friend named Philip Corri gave chase in Corri's car. They caught up with Zagari and Louise at the station because the 11 o'clock train to Utica was running late. A confrontation followed. Police intervened. Louise was returned to her husband. Zagari was detained. The altercation seemed to be over.</p>
+
+    <p>It was not.</p>
+  </div>
+
+  <div class="rule-divider"><span>✦</span></div>
+
+  <!-- CHAPTER 4 -->
+  <div class="chapter">
+    <div class="chapter-label">Part Four</div>
+    <h2>The Night of August 30</h2>
+
+    <p>Three days after the incident at the train station, on the evening of August 30, 1929, James Comis and his wife were sitting on the porch of their home at 3400 Leland Avenue. It was an ordinary summer evening. Mrs. Comis heard a sound from inside the house — footsteps — and then, almost immediately, a single shot rang out.</p>
+
+    <div class="pull-quote">
+      <p>"The assailant had taken a position in the kitchen, having made entrance through a back door."<br><span style="font-size:14px; font-style:normal; font-family:'Oswald',sans-serif; letter-spacing:0.1em; text-transform:uppercase; color:var(--caption);">— Utica Observer-Dispatch, September 5, 1929</span></p>
+    </div>
+
+    <p>The bullet killed her husband instantly. The assailant had entered through the back door of the house and fired from the kitchen, using the darkness and the interior of the home as cover. By the time anyone reached the back of the house, whoever had pulled the trigger was gone.</p>
+
+    <p>James Comis was 21 years old. He and Louise had been married for three months.</p>
+
+    <div class="img-block">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Detroit_-_Temple_Street_east_of_Cass_%284432791527%29.jpg/1280px-Detroit_-_Temple_Street_east_of_Cass_%284432791527%29.jpg" alt="Detroit 1920s residential neighbourhood">
+      <div class="caption">A Detroit residential street of the era — the kind of neighbourhood where Comis and his family had made their home on Leland Avenue</div>
+    </div>
+  </div>
+
+  <!-- CHAPTER 5 -->
+  <div class="chapter">
+    <div class="chapter-label">Part Five</div>
+    <h2>The Suspects</h2>
+
+    <p>Detroit police moved quickly. Zagari and Corri were both taken into custody. Investigators alleged that Zagari was the killer and Corri his accomplice. Their theory of motive rested on the events of August 27: that Zagari, having been thwarted in his attempt to take Louise back to Rome, had returned three days later to eliminate the one person most closely connected to his humiliation — her husband. Comis himself had played no part in the confrontation at the station and had no known quarrel with Zagari. He appears to have been, in the language of the era, simply in the way.</p>
+
+    <p>Cherubino Toti also came under suspicion. Detroit police noted that he had opposed the marriage from the beginning and had made that opposition known. He had been among those who went to the station during the confrontation. And he had, according to witnesses, departed Detroit around the time of or shortly after the shooting.</p>
+
+    <p>The widow herself, Louise, believed Corri was innocent of any involvement in her husband's death.</p>
+  </div>
+
+  <!-- CHAPTER 6 -->
+  <div class="chapter">
+    <div class="chapter-label">Part Six</div>
+    <h2>The Body Comes Home</h2>
+
+    <p>Two days after the murder, on Wednesday evening, James Comis's body was brought back to Rome in the care of local undertaker Joseph Bottini and taken to the home of his wife's parents at 615 Lawrence Street. On September 6, the funeral was held — first from the Totti home, then at St. John the Baptist Church, where Father Joseph Panesi celebrated a requiem high mass. The pallbearers were Frank Femia, Dominick Femia, James Gennaro, and Rocco Collucio.</p>
+
+    <p>He was buried in St. John the Baptist cemetery.</p>
+
+    <div class="img-block">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Trinity_Church_Cemetery_from_above%2C_jeh.jpg/1280px-Trinity_Church_Cemetery_from_above%2C_jeh.jpg" alt="Historic New York Catholic cemetery">
+      <div class="caption">A New York Catholic cemetery of the era — Comis was buried at St. John the Baptist Cemetery, Rome, N.Y., aged 21</div>
+    </div>
+
+    <p>The widow remained. What became of Louise Totti Comis in the immediate aftermath of her husband's murder the newspapers do not record in detail, except to note that she eventually moved to Troy, New York, where she remarried and became Mrs. David Kane.</p>
+  </div>
+
+  <div class="rule-divider"><span>✦</span></div>
+
+  <!-- CHAPTER 7 -->
+  <div class="chapter">
+    <div class="chapter-label">Part Seven</div>
+    <h2>The Blackmailers</h2>
+
+    <p>The murder in Detroit sent ripples back to Rome almost immediately, and they took a dark form. Zagari had apparently grasped, even before the shooting, that the Totti family's connection to the unfolding drama in Detroit made them vulnerable. According to Rome police, as early as September 14, 1929 — just two weeks after Comis was killed — Zagari and an accomplice named Joseph Oppidissano, a 29-year-old from Albany, had appeared at the home of Mrs. Francesco Grossi, 22 Mann Street, East Utica, demanding money in exchange for silence.</p>
+
+    <p>The Grossi family was, as the newspaper described them, destitute. They picked beans in the summer for what little they earned. They lived in inadequate quarters where children slept on the floor. In a desperate attempt to meet the second demand, the family tried and failed to mortgage their small home. They borrowed against an insurance policy on Mrs. Grossi's life.</p>
+
+    <div class="pull-quote">
+      <p>"Here's my body and house. Do what you will. I cannot pay you $500."<br><span style="font-size:14px; font-style:normal; font-family:'Oswald',sans-serif; letter-spacing:0.1em; text-transform:uppercase; color:var(--caption);">— Mrs. Francesco Grossi, to Zagari, September 22, 1929</span></p>
+    </div>
+
+    <p>When the men returned on the night of September 22 demanding $500 more, Mrs. Grossi, in tears, handed them $100 in marked bills — all she had in the world. As Zagari took the money, Deputy Sheriff Michael Piolatta and five detectives, who had been concealed throughout the small dwelling, sprang from their hiding places with guns drawn. The men were caught red-handed and unarmed. They surrendered immediately.</p>
+
+    <p>At police headquarters, investigators charged both men with extortion. Local police expressed to reporters their belief that Zagari was responsible for the murder of Comis in Detroit. The connection between the blackmail scheme and the murder would never be legally established in a courtroom.</p>
+  </div>
+
+  <!-- CHAPTER 8 -->
+  <div class="chapter">
+    <div class="chapter-label">Part Eight</div>
+    <h2>Fourteen Years of Silence</h2>
+
+    <p>What became of Zagari and Oppidissano after their arrest in September 1929 the available newspapers do not record. The extortion case presumably proceeded through the courts. The Detroit murder investigation continued in the background. And Cherubino Toti, who had never been arrested in connection with the killing, went on living — working in several states over the following years, eventually settling back in Utica, where for two years he worked as a laborer for a radiator company called Hart and Crouse.</p>
+
+    <p>For fourteen years, the murder of James Comis remained an open case.</p>
+
+    <div class="fact-box">
+      <h4>The Long Interval: 1929–1943</h4>
+      <ul>
+        <li>Louise Comis eventually moves to Troy, N.Y., and remarries as Mrs. David Kane</li>
+        <li>Anthony Totti, Louise's father, returns to Rome before the murder</li>
+        <li>Toti works through several states over 14 years, including North Tonawanda and Utica</li>
+        <li>The Depression, Prohibition's end, and eventually World War II reshape the country around an unsolved murder</li>
+        <li>Detroit issues an arrest warrant, dated January 6, 1930 — but Toti is not found</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="rule-divider"><span>✦</span></div>
+
+  <!-- CHAPTER 9 -->
+  <div class="chapter">
+    <div class="chapter-label">Part Nine</div>
+    <h2>The Arrest — March 10, 1943</h2>
+
+    <p>On the night of March 10, 1943, Detectives Frank J. O'Brien and Joseph M. Nero of the Rome police department located Cherubino Toti at the home of his daughter, Mrs. Laura Casero, at 211 South George Street, Rome. He had been living there for five weeks, having come from Utica. He was 49 years old.</p>
+
+    <p>Speaking to the detectives in Italian, Toti denied that he had shot Comis. But he told them he would waive extradition to Detroit and face the murder charge there. A photograph was taken that evening showing Toti, his expression composed and unreadable, posed between the two detectives. He looked, the newspaper noted, like a man taking the matter without any show of emotion. When photographers asked him to pose, he did so without protest. His only request was for a cigarette, which was supplied.</p>
+
+    <div class="pull-quote">
+      <p>"He said he had been a resident of this country since 1912 and came to Rome in 1914. He is a native of Italy."<br><span style="font-size:14px; font-style:normal; font-family:'Oswald',sans-serif; letter-spacing:0.1em; text-transform:uppercase; color:var(--caption);">— Rome Daily Sentinel, March 11, 1943</span></p>
+    </div>
+
+    <div class="img-block">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Oneida_County_Court_House%2C_Rome.jpg/1280px-Oneida_County_Court_House%2C_Rome.jpg" alt="Oneida County Courthouse Rome New York" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Michigan_Central_Station_from_Roosevelt_Park%2C_Detroit%2C_Michigan.jpg/800px-Michigan_Central_Station_from_Roosevelt_Park%2C_Detroit%2C_Michigan.jpg'">
+      <div class="caption">The Oneida County Courthouse, Rome, N.Y. — where Toti's extradition hearings were held before Justice James T. Cross</div>
+    </div>
+
+    <p>He was charged as a fugitive from justice and placed in the Oneida County Jail while the extradition paperwork was assembled and transmitted from Detroit by air mail. Detroit police accused Toti of fatally shooting his brother-in-law because he had objected to Comis marrying his sister Louise when she was 15. His wife at the time of the murder had since divorced him and was living in North Tonawanda.</p>
+  </div>
+
+  <!-- CHAPTER 10 -->
+  <div class="chapter">
+    <div class="chapter-label">Part Ten</div>
+    <h2>The Legal Fight</h2>
+
+    <p>Toti's case immediately attracted the attention of attorney Edward A. Wolff, a Rome lawyer who would spend the next several months fighting his extradition at every level of the New York court system. George W. Black joined the defense. Special Assistant District Attorney John P. Gualtieri represented the people of Oneida County, while Frank S. Valente, an assistant prosecutor from Wayne County, Michigan, traveled to Rome to represent the interests of the state seeking extradition.</p>
+
+    <p>Wolff argued that the documents submitted from Michigan were legally insufficient — that they did not state what persons had seen Toti near the scene of the crime, where he was, whether others were with him, or any circumstances sufficient to establish even a prima facie case. More pointedly, he argued that Toti had not been in the state of Michigan at the time the shooting occurred.</p>
+
+    <p>To support this, Wolff summoned witnesses. James Vincent Toti, the defendant's brother, testified that he had seen Cherubino at their mother's house on the morning of August 30 and that Comis was not shot until after 11:30 that night. A key witness was also summoned from Youngstown, Ohio — a fourth cousin of Toti's — who was prepared to testify that the defendant had been in Ohio, not Michigan, at the time of the shooting. The witness failed to appear on the scheduled day, forcing an adjournment.</p>
+
+    <div class="pull-quote">
+      <p>"To fight extradition successfully through a claim that a defendant was not in the state, Gualtieri said that one case in the higher courts resulted in an opinion that the defendant must establish 'conclusively' that he was outside the state."<br><span style="font-size:14px; font-style:normal; font-family:'Oswald',sans-serif; letter-spacing:0.1em; text-transform:uppercase; color:var(--caption);">— Utica Observer-Dispatch, April 7, 1943</span></p>
+    </div>
+
+    <p>Justice Cross weighed the competing arguments carefully and ultimately ruled against Toti. Governor Thomas Dewey signed the extradition warrant. The Appellate Division unanimously upheld Justice Cross. Wolff and Black attempted to have the case reviewed by the Court of Appeals. That effort was denied. Cherubino Toti was taken back to Detroit.</p>
+  </div>
+
+  <div class="rule-divider"><span>✦</span></div>
+
+  <!-- CHAPTER 11 — RESOLUTION -->
+  <div class="chapter">
+    <div class="chapter-label">Part Eleven</div>
+    <h2>Freedom — July 23, 1943</h2>
+
+    <p>And then, with the abruptness that only bureaucratic anticlimax can produce, it was over.</p>
+
+    <p>On July 23, 1943 — four months after his arrest in Rome, and fourteen years after the murder on Leland Avenue — Cherubino Toti walked out of custody in Detroit a free man. The charges of first-degree murder were dismissed for lack of sufficient evidence. He had not even been required to appear before a court.</p>
+
+    <p>Wolff reported to Rome that Toti had been released and told he was free to go home. The attorney had argued from the beginning that the evidence was insufficient. In the end, Detroit agreed.</p>
+
+    <p>Toti returned to Rome. He was 49 years old. He had spent fourteen years moving between states — working, living, keeping the particular silence of a man with a murder warrant somewhere in the distance. Now the warrant was gone.</p>
+  </div>
+
+  <!-- EPILOGUE -->
+  <div class="epilogue">
+    <h3>What Remained</h3>
+    <p>The murder of James Comis on the porch of his home at 3400 Leland Avenue, Detroit, on the night of August 30, 1929, was never officially solved.</p>
+    <p>Anthony Zagari, the man Detroit police accused of the killing, had been arrested in Rome in September 1929 for blackmailing the Grossi family — a crime that suggested his intimate knowledge of the Totti family's circumstances. What became of him legally is not recorded in the available documents.</p>
+    <p>Cherubino Toti, who had opposed the marriage from the start and whose movements that night were never fully accounted for to anyone's legal satisfaction, went free.</p>
+    <p>Philip Corri, the man who drove the car to the train station and whom Louise Comis herself believed to be innocent, fades from the record entirely.</p>
+    <p>Louise Totti Comis, widowed at 15, remarried and became Mrs. David Kane of Troy.</p>
+    <p>And James Comis — born in Italy in 1908, arrived in Rome a few years before his death, married for three months, 21 years old, shot through the kitchen door of his rented house on a summer night while sitting on his porch with his young wife — remained buried in St. John the Baptist cemetery in Rome, New York, the central figure in a story whose ending satisfied no one.</p>
+  </div>
+
+</div>
+
+<div class="story-footer">
+  Reconstructed from the Rome Daily Sentinel &amp; Utica Observer-Dispatch &nbsp;·&nbsp; 1929–1943 &nbsp;·&nbsp; All facts drawn from contemporary newspaper accounts
+</div>
+
+</body>
+</html>
